@@ -15,7 +15,7 @@
 
 			$terminal=alacritty
 			$browser=zen
-			$launcher=hyprlauncher
+			$launcher=wofi --show drun
 			$telegram=Telegram
 			$screenLock=hyprlock
 			$screenShot=hyprshot -m region

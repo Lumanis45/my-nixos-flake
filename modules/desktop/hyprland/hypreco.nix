@@ -4,8 +4,8 @@
 	home.packages = with pkgs; [
 		hyprpwcenter
 		hyprcursor
+		hyprpaper
                 hyprshot
-		hyprlauncher
 		everforest-cursors
 	];
 
@@ -17,6 +17,28 @@
 			preload   = [ "/home/danil/nixos/modules/wallpapers/jp_street.png" ];
 			wallpaper = [ ",/home/danil/nixos/modules/wallpapers/jp_street.png"];
 		};
+	};
+
+	programs.wofi = {
+		enable = true;
+		style  = ''
+			* {
+				font-family: monospace;
+				border-radius: 0px;
+			}
+			#window {
+				background: #1E2326;
+				color: #D3C6AA;
+			}
+			#input {
+				background: #D3C6AA;
+				color: #1E2326;
+			}
+			#entry:selected {
+				background: #E69875;
+				color: #D3C6AA;
+			}
+		'';		
 	};
 
 	programs.waybar = {
@@ -44,6 +66,7 @@
 				"clock" = {
 					tooltip-format = "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>";
 					format = "{:%H:%M:%S}";
+					format-alt = "{:%A, %B %d, %Y (%R)}";
 					interval = 1;
 				};
 				"cpu" = {
@@ -67,7 +90,7 @@
 					format = "󰈀  {ipaddr}";
 				};
 				"pulseaudio" = {
-					format = "{icon} {volume}%";
+					format = "{icon}  {volume}%";
 					format-muted = " ";
 					format-icons = {
 						default = [" " " " " "];

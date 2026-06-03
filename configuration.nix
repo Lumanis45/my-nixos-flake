@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 {
 	imports = [./hardware-configuration.nix];
 
@@ -36,10 +36,18 @@
 		enable = true;
 		xwayland.enable = true;
 	};
-	services.displayManager.sddm = {
-		enable = true;
-		wayland.enable = true;
+
+	services.displayManager.ly = {
+  		enable = true;
+  		settings = {
+    			animation = 2; 
+    			bg = 0;          
+    			fg = 7;         
+    			main_box_bg = 8; 
+    			box_border = 2; 
+  		};
 	};
+	security.polkit.enable = true;
 
   	users.users.danil = {
 		isNormalUser = true;
@@ -52,9 +60,13 @@
 
 	environment.systemPackages = with pkgs; [
 		git
-		vim
 		zsh-powerlevel10k
 	];
+
+	programs.vim = {
+		enable 		= true;
+		defaultEditor 	= true;
+	};
 
 	fonts.packages = with pkgs; [
 		nerd-fonts.jetbrains-mono
@@ -93,7 +105,6 @@
 			ll  = "ls -l";
 			ff  = "fastfetch";
 			vs  = "sudo vim";
-			ytm = "mpv --no-video --ytdl-format=bestaudio \"https://music.youtube.com/playlist?list=PLKlst4vokH56_FU9er6o-3lw4zGU7ZEZO&si=1TO46q0Vxjkvltwj\"";
 		};
 		promptInit = "source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
 	};

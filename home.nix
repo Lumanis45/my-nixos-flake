@@ -30,13 +30,12 @@
 		lm_sensors
 		easyeffects
 		tmux
-		yazi
 		tree
 		curl
 		cava
 		btop
+		mpv
 		yt-dlp
-		yazi
 		zathura
 		android-tools		
 
@@ -44,20 +43,23 @@
 		easyeffects
 	]) ++ [
 		inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-	];
+	];	
 
-	programs.mpv = {
+	programs.yazi = {
 		enable = true;
-		scripts = [ pkgs.mpvScripts.mpv-playlistmanager ];
-		config = {
-			ytdl-format  = "bestaudio/best";
-			force-window = "immediate";
-			keep-open    = "yes"; 
-		};
-		bindings = {
-			"P" 	 = "script-binding playlistmanager/showplaylist";
-			"Ctrl+j" = "script-binding playlistmanager/moveurlup";
-			"Ctrl+k" = "script-binding playlistmanager/moveurldown";
+		enableZshIntegration = true;
+		settings.opener.edit = [
+			{
+          			run = "vim \"$@\"";
+          			block = true;
+        		}
+		];
+	};
+
+	programs.git = {
+		settings.user = { 
+			name = "Lumanis45";
+                	email = "zabiakadanilo45@gmail.com";
 		};
 	};
 
