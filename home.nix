@@ -20,7 +20,6 @@
 		steamcmd
 		audacity
 		haruna
-		vscodium
 
 		fastfetch
 		ffmpeg-full
@@ -33,15 +32,18 @@
 		tree
 		curl
 		cava
-		btop
 		mpv
 		yt-dlp
 		zathura
-		android-tools		
+		android-tools
+		opencode
+		aider-chat
+		zed-editor		
 
 		wl-clipboard
 		easyeffects
 	]) ++ [
+		(pkgs.btop.override { rocmSupport = true; })
 		inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 	];	
 

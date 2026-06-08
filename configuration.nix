@@ -94,6 +94,12 @@
 		powerOnBoot = true;
 	};
 	services.blueman.enable = true;
+
+	services.ollama = {
+    		enable = true;
+    		acceleration = "rocm";
+    		rocmOverrideGfx = "gfx1030"; 
+  	};
 	
 	programs.zsh = {
 		enable = true;
