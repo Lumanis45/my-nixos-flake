@@ -37,6 +37,7 @@
 		zathura
 		android-tools
 		opencode
+		open-interpreter
 		aider-chat
 		zed-editor		
 
@@ -45,7 +46,18 @@
 	]) ++ [
 		(pkgs.btop.override { rocmSupport = true; })
 		inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-	];	
+	];
+
+	services.ollama = {
+  		enable = true;
+  		package = pkgs.ollama-rocm;
+  		acceleration = "rocm";
+  
+  		environmentVariables = {
+    			HSA_OVERRIDE_GFX_VERSION = "10.3.0"; 
+			OLLAMA_MODELS = "/home/danil/.ollama/models";
+		};
+  	};	
 
 	programs.yazi = {
 		enable = true;
