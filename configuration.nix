@@ -95,6 +95,10 @@
 	};
 	services.blueman.enable = true;
 	
+	environment.sessionVariables = {
+		OLLAMA_HOST = "http://127.0.0.1:11434";
+		OLLAMA_API_BASE = "http://127.0.0.1:11434";
+	};
 	programs.zsh = {
 		enable = true;
 		enableCompletion = true;

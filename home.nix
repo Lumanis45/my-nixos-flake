@@ -37,9 +37,11 @@
 		zathura
 		android-tools
 		opencode
-		open-interpreter
 		aider-chat
-		zed-editor		
+		zed-editor
+
+		python312
+		python312Packages.pip
 
 		wl-clipboard
 		easyeffects
@@ -48,13 +50,20 @@
 		inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 	];
 
+	home.sessionVariables = {
+		HSA_OVERRIDE_GFX_VERSION = "10.3.0";
+    		HIP_VISIBLE_DEVICES = "0";
+    		CUDA_VISIBLE_DEVICES = "";
+    		OLLAMA_LLM_LIBRARY = "rocm";
+	};
+
 	services.ollama = {
   		enable = true;
   		package = pkgs.ollama-rocm;
   		acceleration = "rocm";
-  
+
   		environmentVariables = {
-    			HSA_OVERRIDE_GFX_VERSION = "10.3.0"; 
+			HSA_OVERRIDE_GFX_VERSION = "10.3.0";
 			OLLAMA_MODELS = "/home/danil/.ollama/models";
 		};
   	};	
